@@ -21,6 +21,7 @@ namespace SafeInCloudImp
         private const string ElemCard = "card";
         private const string ElemLabel = "label";
         private const string ElemTemplate = "template";
+        private const string ElemDeleted = "deleted";
         private const string ElemId = "id";
         private const string ElemTitle = "title";
         private const string ElemTimeStamp = "time_stamp";
@@ -60,6 +61,7 @@ namespace SafeInCloudImp
         /// Labels, imported from SIC
         /// </summary>
         private readonly Dictionary<string, string> _labels = new Dictionary<string, string>();
+        private readonly Dictionary<string, bool> _importedCardIds = new Dictionary<string, bool>();
 
         /// <summary>
         /// In SafeInCloud fields can be named equally, so trying make unique names
@@ -90,6 +92,7 @@ namespace SafeInCloudImp
             try
             {
                 _labels.Clear();
+                _importedCardIds.Clear();
 
                 var decodedStream = Decryptor.DecodeStream(sInput);
                 if (decodedStream == null)
@@ -155,10 +158,18 @@ namespace SafeInCloudImp
 
         private void ImportCard(XmlNode xnCard, PwGroup pgParent, PwDatabase pd)
         {
-            if (xnCard.Attributes == null || Boolean.Parse(GetAttribute(xnCard, ElemTemplate, "false")))
+            if (xnCard.Attributes == null ||
+                Boolean.Parse(GetAttribute(xnCard, ElemTemplate, "false")) ||
+                Boolean.Parse(GetAttribute(xnCard, ElemDeleted, "false")))
                 return;
 
             String id = GetAttribute(xnCard, ElemId, "0");
+            if (id != "0")
+            {
+                if (_importedCardIds.ContainsKey(id))
+                    return;
+                _importedCardIds[id] = true;
+            }
             String title = GetAttribute(xnCard, ElemTitle, "");
             DateTime time = UnixEpoch.AddSeconds(Int64.Parse(GetAttribute(xnCard, ElemTimeStamp, "0")) / 1000.0);
             Int32 iid = int.Parse(id);
