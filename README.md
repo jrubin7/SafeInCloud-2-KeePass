@@ -1,60 +1,70 @@
-# SIC2KeePass
+# SafeInCloud-2-KeePass
 
-This plugin allows to transfer **[SafeInCloud](https://www.safe-in-cloud.com/)** databases directly or via exported XML file into **[KeePass 2.xx](http://keepass.info/)** password manager. At the moment of writing this it supports all kinds of contents from **SafeInCloud** including, but not limited, embedded files and pictures. It also supports transfer of TOTP fields compatible with **[KeeOtp](https://bitbucket.org/devinmartin/keeotp/wiki/Home)** plugin.
+A **[KeePass 2.xx](https://keepass.info/)** import plugin for **[SafeInCloud](https://www.safe-in-cloud.com/)** databases. Supports both encrypted `.db` files and exported `.xml` files, including embedded files, images, and **[KeeOtp](https://bitbucket.org/devinmartin/keeotp/wiki/Home)**-compatible TOTP fields.
 
-## Plugin Installation and Uninstallation
+*(Forked from [Alezy80/SIC2KeePass](https://github.com/Alezy80/SIC2KeePass) with updated group, tag, and username-mapping behavior.)*
 
-- Download last plugin version from the [Releases](https://github.com/Alezy80/SIC2KeePass/releases) page, file named **SafeInCloudImp.plgx**.
-- Copy the plugin file into the **KeePass** directory (where the KeePass.exe is) or a subdirectory of it.
-- Restart **KeePass** in order to load the new plugin.
+## Import & Translation Logic
 
-In other words, to "install" a plugin you simply need to copy it somewhere into the **KeePass** directory. If you have plugin loading errors in Linux you may need to install the **Mono** runtime, e.g in Ubuntu based distros please install package `mono-complete` or see [instructions](https://www.mono-project.com/download/stable/#download-lin) for your distro.
+- **Root group + multiple tags (no duplicates):** SafeInCloud labels are imported as KeePass **tags** on each entry instead of creating KeePass groups. All entries are placed in the root database group, so a card with multiple SafeInCloud labels becomes a single KeePass entry with multiple tags.
+- **Flexible `UserName` mapping:** Whichever of `login`, `email`, or `phone` appears first on a SafeInCloud card is mapped to KeePass's `UserName` field. Any additional `login`, `email`, or `phone` fields on the same card are kept as advanced attributes under their original field names.
+  - *Example:* A card with fields ordered `phone`, `password`, `email`, `login` imports with `phone` as `UserName`, `password` as `Password`, and `email` and `login` as advanced attributes.
+- **Protected fields & attachments:** `password`, `pin`, `secret`, and `one_time_password` fields are stored as protected strings. Embedded files and images are imported as entry attachments.
 
-To "uninstall" a plugin, delete the plugin files.
+## Installation (Release Asset)
 
-## Transfer passwords from SafeInCloud to KeePass
+1. Download `SafeInCloudImp.plgx` from the [Releases](https://github.com/jrubin7/SafeInCloud-2-KeePass/releases) page.
+2. Copy `SafeInCloudImp.plgx` into your KeePass directory (next to `KeePass.exe`) or into its `Plugins` subfolder.
+3. Restart **KeePass** to load the plugin.
 
-### From encrypted database directly
-This is preferable method of data transferring.
-- Open **KeePass** then create new or open existing password database.
-- Select `File` → `Import...`, then in dialog box select `SafeInCloud` under category `Passwords managers`.
-- In edit box `Files to be imported` open **SafeInCloud** database, which normally located in `%LOCALAPPDATA%\SafeInCloud\SafeInCloud.db` file and press OK. Enter SafeInCloud database password.
+*(On Linux, install `mono-complete` if you encounter plugin loading errors.)*
 
-### Via XML file
-This method requires that you can run **SafeInCloud** password manager, so it is not working in **Linux**. And XML file contains your passwords in unencrypted form, so you must use this method only if previous does not working.
-- In desktop version of **SafeInCloud** password manager select `File` → `Export` → `As XML` and choose where to store exported file.
-- Open **KeePass** then create new or open existing password database.
-- Select `File` → `Import...`, then in dialog box select `SafeInCloud` under category `Passwords managers`.
-- In edit box `Files to be imported` open previously exported XML file and press OK.
-- Remove XML file, because it contains all sensitive data in unencrypted form.
+To uninstall, delete `SafeInCloudImp.plgx` from your KeePass directory.
+
+## Importing from SafeInCloud
+
+### Option 1: Encrypted `.db` file (Recommended)
+1. Open **KeePass** and open or create a database.
+2. Go to `File` → `Import...` and select **SafeInCloud** under **Password Managers**.
+3. Select your SafeInCloud database (typically `%LOCALAPPDATA%\SafeInCloud\SafeInCloud.db`), click **OK**, and enter your SafeInCloud password.
+
+### Option 2: Exported `.xml` file
+1. In SafeInCloud desktop, go to `File` → `Export` → `As XML`.
+2. In **KeePass**, go to `File` → `Import...`, select **SafeInCloud**, and choose the exported `.xml` file.
+3. Delete the unencrypted `.xml` file once the import is complete.
+
+## Building from Source
+
+1. Place a portable copy of KeePass 2.xx in `KeePass\`.
+2. Run `BuildPLGX.cmd` (or `KeePass.exe --plgx-create`) to generate `SafeInCloudImp.plgx`.
 
 ## License
 
-SIC2KeePass contains sources from http://dotnetzip.codeplex.com/ library which has Zlib License.
+SafeInCloud-2-KeePass contains sources from DotNetZip (`http://dotnetzip.codeplex.com/`) under the Zlib License.
 
-SIC2KeePass itself is MIT-licensed.
+The plugin itself is MIT-licensed:
 
 ```
 The MIT License (MIT)
 
 Copyright (c) 2016-2018, Alex Zavadsky (Alezy)
- 
- Permission is hereby granted, free of charge, to any person obtaining
- a copy of this software and associated documentation files (the
- "Software"), to deal in the Software without restriction, including
- without limitation the rights to use, copy, modify, merge, publish,
- distribute, sublicense, and/or sell copies of the Software, and to
- permit persons to whom the Software is furnished to do so, subject to
- the following conditions:
- 
- The above copyright notice and this permission notice shall be included
- in all copies or substantial portions of the Software.
- 
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
- EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
- MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
- CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
- TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
- SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
