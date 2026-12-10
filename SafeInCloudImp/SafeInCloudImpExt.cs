@@ -76,7 +76,7 @@ namespace SafeInCloudImp
 	    {
 	        get
 	        {
-	            return "https://raw.githubusercontent.com/Alezy80/SIC2KeePass/master/version_manifest.txt";
+	            return "https://raw.githubusercontent.com/jrubin7/SafeInCloud-2-KeePass/master/version_manifest.txt";
             }
 	    }
 	}

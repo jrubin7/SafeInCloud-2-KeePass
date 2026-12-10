@@ -132,7 +132,7 @@ namespace SafeInCloudImp
             {
                 MessageBox.Show(String.Format("Problem while importing XML file. " +
                     "Copy content of this dialog box by pressing Ctrl+C and send error report to author\n" +
-                    "https://github.com/Alezy80/SIC2KeePass/issues\n\n{0}\n{1}",
+                    "https://github.com/jrubin7/SafeInCloud-2-KeePass/issues\n\n{0}\n{1}",
                     ex.Message, ex.StackTrace.ToString()),
                     "Import error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
