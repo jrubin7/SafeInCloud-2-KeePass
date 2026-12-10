@@ -47,8 +47,8 @@ The plugin itself is MIT-licensed:
 ```
 The MIT License (MIT)
 
+Copyright (c) 2026, jrubin7
 Copyright (c) 2016-2018, Alex Zavadsky (Alezy)
-Copyright (c) 2026, Jake Rubin (jrubin7)
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
